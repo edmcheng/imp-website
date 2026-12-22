@@ -120,6 +120,11 @@ PARTNERS = [
     (("Nutrition &amp; lifestyle", "营养与生活方式", "Nutrisi &amp; gaya hidup"), ("Dietetic advice and lifestyle medicine programmes.", "营养师建议与生活方式医学计划。", "Konsultasi gizi dan program kedokteran gaya hidup.")),
 ]
 
+SHOTS = {"specialist": ("consultation", "Illustration: a coordinator and a client arranging an appointment"),
+         "screening": ("screening", "Illustration: going through a health screening checklist"),
+         "wellness": ("wellness", "Illustration: two older adults walking in a park"),
+         "travel": ("arrival", "Illustration: a coordinator welcoming travellers"),
+         "retainer": ("family", "Illustration: a coordinator planning care with a family")}
 PI = ["shield", "lab", "moon", "apple"]
 SI = ["heart", "cancer", "bone", "brain", "digest", "family"]
 NAV = [("index", ("Home", "首页", "Beranda")), ("services", ("Services", "服务", "Layanan")),
@@ -183,6 +188,10 @@ home = f'''<section class="hero home"><div class="wrap">
 <p class="actions"><a class="btn gold" href="inquiry.html">{T("Start a confidential inquiry", "开始保密咨询", "Mulai pertanyaan rahasia")}</a>
 <a class="btn line" href="services.html">{T("View services", "查看服务", "Lihat layanan")}</a></p>
 </div>{art.hero()}</section>'''
+home += section('<div class="split banner"><div class="reveal">' + head(("For visitors to Singapore", "赴新就医访客", "Bagi pengunjung Singapura"),
+    ("Travelling to Singapore for care?", "计划来新加坡就医？", "Datang ke Singapura untuk berobat?"),
+    ("We help arrange appointment timing, medical visa documents, accommodation, local transport and interpreters.", "我们协助安排就诊时间、医疗签证文件、住宿、本地交通与翻译。", "Kami membantu mengatur jadwal janji temu, dokumen visa medis, akomodasi, transportasi lokal, dan penerjemah."))
+    + f'<p class="actions"><a class="btn" href="services.html#travel">{T("Travel arrangements", "就医行程服务", "Layanan perjalanan")}</a></p></div><div class="reveal"><img class="shot" src="assets/scenes/arrival.svg" alt="Illustration: a coordinator welcoming travellers" width="720" height="480"></div></div>', "tint")
 home += section(head(("What we arrange", "服务内容", "Yang kami atur"), ("One point of contact, from first question to follow-up", "从首次咨询到后续跟进，一位联络人", "Satu titik kontak, dari pertanyaan pertama hingga tindak lanjut"))
                 + cards([(s[1], s[2]) for s in SERVICES] + [(("Not sure where to start?", "不确定从何开始？", "Belum tahu harus mulai dari mana?"), ("Tell us your timing and how to reach you. A coordinator will confirm what can be arranged.", "告诉我们时间安排和联络方式，协调员会确认可安排的事项。", "Sampaikan waktu dan cara menghubungi Anda. Koordinator akan memastikan apa yang bisa diatur."))], 3, icons=["specialist","screening","wellness","travel","retainer","compass"]) + f'<p class="more"><a href="services.html">{T("All services in detail", "查看全部服务详情", "Rincian semua layanan")} →</a></p>')
 home += section(head(("Wellness &amp; Longevity Programmes", "健康与长寿养护计划", "Program Kesehatan &amp; Longevity"),
@@ -205,7 +214,7 @@ body = hero(("Services", "服务", "Layanan"), ("Coordination, not clinical care
              "Lima layanan yang dapat dipakai terpisah atau digabung. Semua konsultasi, tes, dan pengobatan diberikan oleh penyedia layanan kesehatan berlisensi."))
 for i, (anchor, title, desc, points) in enumerate(SERVICES):
     lis = "".join(f"<li>{T(*x)}</li>" for x in points)
-    body += f'<section id="{anchor}" class="{"tint" if i % 2 else ""}"><div class="wrap split svc{" flip" if i % 2 else ""}"><div class="reveal"><span class="num">{i+1:02d}</span><h2>{T(*title)}</h2>{p(desc, "lead")}<ul class="ticks">{lis}</ul></div><div class="pic reveal">{art.scene(anchor)}</div></div></section>'
+    body += f'<section id="{anchor}" class="{"tint" if i % 2 else ""}"><div class="wrap split svc{" flip" if i % 2 else ""}"><div class="reveal"><span class="num">{i+1:02d}</span><h2>{T(*title)}</h2>{p(desc, "lead")}<ul class="ticks">{lis}</ul></div><div class="pic reveal"><img class="shot" src="assets/scenes/{SHOTS[anchor][0]}.svg" alt="{SHOTS[anchor][1]}" width="720" height="480" loading="lazy"></div></div></section>'
 page("services", "Services | I Medical Partners", "Specialist access, executive health screening, wellness programmes, international patient travel and retainers.", body + cta())
 
 # ---------- How it works ----------

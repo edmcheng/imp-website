@@ -45,26 +45,6 @@ def hero():
         s += f'<g class="node" style="animation-delay:-{i*1.3}s"><circle cx="{x}" cy="{y}" r="42"/>{_at(n, x, y, 1)}</g>'
     return s + "</svg>"
 
-def _scene(body):
-    return f'<svg class="scene" viewBox="0 0 440 300" aria-hidden="true"><circle class="blob" cx="220" cy="150" r="128"/>{body}</svg>'
-
-def scene(kind):
-    if kind == "specialist":
-        cells = "".join(f'<rect class="soft" x="{86+c*38}" y="{112+r*34}" width="26" height="22" rx="3"/>' for r in range(4) for c in range(5))
-        return _scene(f'<rect class="paper" x="68" y="62" width="222" height="196" rx="10"/><path class="draw" d="M68 98H290M112 50v26M246 50v26"/>{cells}<rect class="gold blink" x="162" y="146" width="26" height="22" rx="3"/><g class="float"><circle class="paper" cx="320" cy="196" r="62"/>{_at("specialist", 320, 196, 1.7)}</g>')
-    if kind == "screening":
-        rows = "".join(f'<path class="tick" style="animation-delay:{i*.6}s" pathLength="100" d="M120 {104+i*42}l10 10 18-20"/><path class="faint" d="M168 {106+i*42}h{[110,84,100,70][i]}"/>' for i in range(4))
-        return _scene(f'<rect class="paper" x="92" y="52" width="232" height="208" rx="10"/><rect class="gold" x="170" y="40" width="76" height="24" rx="5"/>{rows}<g class="float"><circle class="paper" cx="330" cy="226" r="46"/>{_at("shield", 330, 226, 1.3)}</g>')
-    if kind == "wellness":
-        return _scene(f'<rect class="paper" x="52" y="92" width="336" height="126" rx="10"/><path class="faint" d="M72 176h296"/><path class="trace" pathLength="100" d="M72 155h62l14-34 22 70 18-48 14 12h48l14-26 18 40 14-14h72"/><g class="float"><circle class="paper" cx="110" cy="72" r="40"/>{_at("wellness", 110, 72, 1.15)}</g><g class="float late"><circle class="paper" cx="330" cy="230" r="40"/>{_at("moon", 330, 230, 1.15)}</g><g class="float"><circle class="paper" cx="316" cy="70" r="34"/>{_at("apple", 316, 70, .95)}</g>')
-    if kind == "travel":
-        arcs = ["M70 84C130 40 220 70 232 176", "M386 96C340 50 250 80 232 176", "M92 246C130 270 200 240 232 176"]
-        s = "".join(f'<path class="route" d="{d}"/>' for d in arcs)
-        s += "".join(f'<circle class="paper" cx="{x}" cy="{y}" r="11"/>' for x, y in [(70, 84), (386, 96), (92, 246)])
-        plane = f'<path class="plane" d="M-14 -9L16 0L-14 9L-8 0Z"><animateMotion dur="6s" repeatCount="indefinite" rotate="auto" path="{arcs[0]}"/></path>'
-        return _scene(f'{s}<circle class="halo" cx="232" cy="176" r="26"/><circle class="gold" cx="232" cy="176" r="10"/>{plane}<g class="float"><circle class="paper" cx="336" cy="222" r="48"/>{_at("hospital", 336, 222, 1.35)}</g>')
-    return _scene(f'<path class="paper" d="M70 250V92h116v158M186 250V140h70v110"/><path class="draw" d="M50 250h340"/>' + "".join(f'<rect class="soft" x="{90+c*30}" y="{112+r*30}" width="18" height="18"/>' for r in range(4) for c in range(3)) + f'<g class="float"><circle class="paper" cx="318" cy="150" r="66"/>{_at("family", 318, 150, 1.8)}</g><path class="route" d="M186 92C240 50 300 56 318 84"/>')
-
 def hub():
     """Who does what: You <-> I Medical Partners <-> Licensed providers."""
     def node(ic, title, sub, cls=""):

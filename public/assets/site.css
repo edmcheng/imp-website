@@ -59,13 +59,6 @@ footer a{color:#E5D3B0}footer h4{color:#F8F7F2;margin:0 0 10px;font-weight:600}f
 .heroart .link{stroke:rgba(178,146,102,.35)}.heroart .pulse{stroke:#F1DDB5;stroke-width:3;stroke-dasharray:8 92;animation:run 4s linear infinite}
 .heroart .core,.heroart .node circle{fill:#163A32}.heroart .halo{fill:rgba(178,146,102,.14);stroke:none;transform-origin:260px 255px;animation:breathe 4s ease-in-out infinite}
 .heroart .node{animation:bob 6s ease-in-out infinite}
-.scene{width:100%;max-width:480px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.scene .blob{fill:rgba(178,146,102,.13);stroke:none}.scene .paper{fill:#fff}.scene .soft{fill:#F0EDE3;stroke:none}.scene .gold,.scene .plane{fill:var(--gold);stroke:none}
-.scene .faint{stroke:#CFC8B6;stroke-width:6}.scene .tick{stroke:var(--goldink);stroke-width:4;stroke-dasharray:100;animation:tick 5s ease infinite backwards}
-.scene .trace{stroke:var(--goldink);stroke-width:3;stroke-dasharray:100;animation:trace 4.5s linear infinite}
-.scene .route{stroke:var(--goldink);stroke-dasharray:3 9;animation:march 1.6s linear infinite}
-.scene .halo{fill:rgba(178,146,102,.25);stroke:none;transform-origin:232px 176px;animation:breathe 3s ease-in-out infinite}
-.scene .blink{animation:blink 2.4s ease-in-out infinite}.float{animation:bob 6s ease-in-out infinite}.float.late{animation-delay:-3s}
 .svc{align-items:center}.svc .pic{text-align:center}.svc.flip .pic{order:-1}
 .journey{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
 .journey:before,.journey:after{content:"";position:absolute;left:10%;right:10%;top:36px;height:2px;background:var(--line)}
@@ -84,11 +77,11 @@ footer a{color:#E5D3B0}footer h4{color:#F8F7F2;margin:0 0 10px;font-weight:600}f
 .js .flow:not(.in)>*{opacity:0}.flow>*{transition:opacity .7s}.flow>*:nth-child(2){transition-delay:.25s}.flow>*:nth-child(3){transition-delay:.5s}.flow>*:nth-child(4){transition-delay:.75s}.flow>*:nth-child(5){transition-delay:1s}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes breathe{50%{transform:scale(1.16)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:.35}}
-@keyframes tick{0%{stroke-dashoffset:100}18%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
 @keyframes trace{0%{stroke-dashoffset:100}70%,100%{stroke-dashoffset:0}}@keyframes march{to{stroke-dashoffset:-24}}@keyframes dash{to{background-position:16px 0}}
 @media(max-width:900px){.hero.home{grid-template-columns:1fr}.hero.home .wrap{padding:0 24px}.heroart{max-width:420px;margin-top:40px}
 .svc.flip .pic{order:0}.journey{grid-template-columns:1fr;gap:28px}.journey:before,.journey:after{display:none}
 .flow{grid-template-columns:1fr}.pipe{height:84px}.pipe i{left:calc(50% - 7px);right:auto;top:6px;width:2px;height:48px;background:repeating-linear-gradient(180deg,var(--gold) 0 8px,transparent 8px 16px);animation-name:dashv}.pipe i.back{left:calc(50% + 7px);top:6px}.pipe>span{top:60px}}
 @keyframes dashv{to{background-position:0 16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal,.js .reveal li,.js .flow>*{opacity:1!important;transform:none!important}.journey:after{transform:none!important}.scene .plane{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal,.js .reveal li,.js .flow>*{opacity:1!important;transform:none!important}.journey:after{transform:none!important}}
 @media(max-width:900px){.flow{display:flex;flex-direction:column;align-items:stretch}.pnode{height:auto}.pipe{height:96px;flex:none}.pipe>span{top:66px}}
+.shot{display:block;width:100%;height:auto;max-width:600px;margin:0 auto;border-radius:20px;box-shadow:0 18px 40px rgba(19,48,42,.10)}.banner{align-items:center}.banner .shead{margin:0}
