@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Builds public/*.html. Every visible string is (English, Simplified Chinese, Bahasa Indonesia)."""
-import pathlib, html
+import pathlib, html, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import art
 
 OUT = pathlib.Path(__file__).parent / "public"
 LEGAL = "I Medical Partners Pte Ltd"
@@ -19,11 +21,12 @@ def eyebrow(t):
     return p(t, "eyebrow")
 
 
-def cards(items, cols=3, numbered=False):
+def cards(items, cols=3, numbered=False, icons=()):
     out = f'<div class="grid g{cols}">'
     for i, (title, body) in enumerate(items, 1):
         n = f'<span class="num">{i:02d}</span>' if numbered else ""
-        out += f'<article class="card">{n}<h3>{T(*title)}</h3><p>{T(*body)}</p></article>'
+        ic = art.icon(icons[i-1]) if icons else ""
+        out += f'<article class="card reveal">{ic}{n}<h3>{T(*title)}</h3><p>{T(*body)}</p></article>'
     return out + "</div>"
 
 
@@ -117,6 +120,8 @@ PARTNERS = [
     (("Nutrition &amp; lifestyle", "营养与生活方式", "Nutrisi &amp; gaya hidup"), ("Dietetic advice and lifestyle medicine programmes.", "营养师建议与生活方式医学计划。", "Konsultasi gizi dan program kedokteran gaya hidup.")),
 ]
 
+PI = ["shield", "lab", "moon", "apple"]
+SI = ["heart", "cancer", "bone", "brain", "digest", "family"]
 NAV = [("index", ("Home", "首页", "Beranda")), ("services", ("Services", "服务", "Layanan")),
        ("how-it-works", ("How It Works", "服务流程", "Cara Kerja")), ("specialties", ("Specialties", "专科与合作", "Spesialisasi")),
        ("about", ("About &amp; Governance", "关于与治理", "Tentang &amp; Tata Kelola"))]
@@ -169,7 +174,7 @@ def page(slug, title, desc, body):
 
 
 # ---------- Home ----------
-home = f'''<section class="hero"><div class="wrap">
+home = f'''<section class="hero home"><div class="wrap">
 {eyebrow(("Private medical concierge · Singapore", "私人医疗礼宾服务 · 新加坡", "Concierge medis pribadi · Singapura"))}
 <h1>{T("Your care, carefully arranged.", "您的就医事务，悉心安排。", "Perawatan Anda, diatur dengan saksama.")}</h1>
 {p(("I Medical Partners coordinates specialist appointments, health screening, hospital admissions, medical travel and wellness programmes for residents, expatriates and visitors to Singapore.",
@@ -177,17 +182,18 @@ home = f'''<section class="hero"><div class="wrap">
     "I Medical Partners mengoordinasikan janji spesialis, pemeriksaan kesehatan, rawat inap, perjalanan medis, dan program kesehatan bagi penduduk, ekspatriat, dan pengunjung Singapura."), "lead")}
 <p class="actions"><a class="btn gold" href="inquiry.html">{T("Start a confidential inquiry", "开始保密咨询", "Mulai pertanyaan rahasia")}</a>
 <a class="btn line" href="services.html">{T("View services", "查看服务", "Lihat layanan")}</a></p>
-</div><img class="mark" src="assets/monogram.svg" alt=""></section>'''
+</div>{art.hero()}</section>'''
 home += section(head(("What we arrange", "服务内容", "Yang kami atur"), ("One point of contact, from first question to follow-up", "从首次咨询到后续跟进，一位联络人", "Satu titik kontak, dari pertanyaan pertama hingga tindak lanjut"))
-                + cards([(s[1], s[2]) for s in SERVICES] + [(("Not sure where to start?", "不确定从何开始？", "Belum tahu harus mulai dari mana?"), ("Tell us your timing and how to reach you. A coordinator will confirm what can be arranged.", "告诉我们时间安排和联络方式，协调员会确认可安排的事项。", "Sampaikan waktu dan cara menghubungi Anda. Koordinator akan memastikan apa yang bisa diatur."))], 3) + f'<p class="more"><a href="services.html">{T("All services in detail", "查看全部服务详情", "Rincian semua layanan")} →</a></p>')
+                + cards([(s[1], s[2]) for s in SERVICES] + [(("Not sure where to start?", "不确定从何开始？", "Belum tahu harus mulai dari mana?"), ("Tell us your timing and how to reach you. A coordinator will confirm what can be arranged.", "告诉我们时间安排和联络方式，协调员会确认可安排的事项。", "Sampaikan waktu dan cara menghubungi Anda. Koordinator akan memastikan apa yang bisa diatur."))], 3, icons=["specialist","screening","wellness","travel","retainer","compass"]) + f'<p class="more"><a href="services.html">{T("All services in detail", "查看全部服务详情", "Rincian semua layanan")} →</a></p>')
 home += section(head(("Wellness &amp; Longevity Programmes", "健康与长寿养护计划", "Program Kesehatan &amp; Longevity"),
                      ("Preventive care, organised with the same discipline as specialist care", "以专科就医同样的严谨，安排预防保健", "Perawatan preventif, diatur seteliti perawatan spesialis"),
                      ("We set out what each partner programme includes, what it costs and who delivers it. Participation and suitability are decided with a qualified professional. No programme is a promise of a particular health outcome.",
                       "我们说明每项合作计划的内容、费用与提供方。是否参与及是否适合，须由合资格专业人员判断。任何计划均不承诺特定健康结果。",
                       "Kami menjelaskan isi, biaya, dan penyedia setiap program mitra. Keikutsertaan dan kesesuaian diputuskan bersama tenaga profesional. Tidak ada program yang menjanjikan hasil kesehatan tertentu."))
-                + cards(PARTNERS, 4), "tint")
+                + cards(PARTNERS, 4, icons=PI), "tint")
 home += section(head(("How it works", "服务流程", "Cara kerja"), ("Five clear steps", "五个清晰步骤", "Lima langkah yang jelas"))
-                + cards(STEPS, 5, True))
+                + art.journey(STEPS))
+home += section(head(("A clear boundary", "界限分明", "Batas yang jelas"), ("We coordinate. Your doctors treat.", "我们协调，医生诊治。", "Kami mengatur. Dokter Anda mengobati.")) + art.hub(), "tint")
 home += cta()
 page("index", "I Medical Partners | Private Medical Concierge, Singapore",
      "Private medical concierge in Singapore coordinating specialist appointments, health screening, admissions, medical travel and wellness programmes.", home)
@@ -199,17 +205,14 @@ body = hero(("Services", "服务", "Layanan"), ("Coordination, not clinical care
              "Lima layanan yang dapat dipakai terpisah atau digabung. Semua konsultasi, tes, dan pengobatan diberikan oleh penyedia layanan kesehatan berlisensi."))
 for i, (anchor, title, desc, points) in enumerate(SERVICES):
     lis = "".join(f"<li>{T(*x)}</li>" for x in points)
-    body += f'<section id="{anchor}" class="{"tint" if i % 2 else ""}"><div class="wrap split"><div><span class="num">{i+1:02d}</span><h2>{T(*title)}</h2>{p(desc, "lead")}</div><ul class="ticks">{lis}</ul></div></section>'
+    body += f'<section id="{anchor}" class="{"tint" if i % 2 else ""}"><div class="wrap split svc{" flip" if i % 2 else ""}"><div class="reveal"><span class="num">{i+1:02d}</span><h2>{T(*title)}</h2>{p(desc, "lead")}<ul class="ticks">{lis}</ul></div><div class="pic reveal">{art.scene(anchor)}</div></div></section>'
 page("services", "Services | I Medical Partners", "Specialist access, executive health screening, wellness programmes, international patient travel and retainers.", body + cta())
 
 # ---------- How it works ----------
 body = hero(("How it works", "服务流程", "Cara kerja"), ("A calm, documented process", "从容有序，全程留档", "Proses yang tenang dan terdokumentasi"),
             ("You know what happens next, what it costs and who is responsible for each part.", "您清楚下一步是什么、费用多少、各环节由谁负责。", "Anda tahu langkah berikutnya, biayanya, dan penanggung jawab setiap bagian."))
-body += section('<ol class="steps">' + "".join(f'<li><span class="num">{i:02d}</span><div><h3>{T(*a)}</h3><p>{T(*b)}</p></div></li>' for i, (a, b) in enumerate(STEPS, 1)) + "</ol>")
-body += section(head(("Who does what", "职责分工", "Pembagian peran"), ("A clear boundary", "界限分明", "Batas yang jelas"))
-    + cards([(("I Medical Partners", "I Medical Partners", "I Medical Partners"), ("Scheduling, documents, travel logistics, programme administration and a single point of contact.", "排期、文件、行程事务、项目行政，以及统一联络。", "Penjadwalan, dokumen, logistik perjalanan, administrasi program, dan satu titik kontak.")),
-             (("Licensed providers", "持牌医疗机构", "Penyedia berlisensi"), ("Diagnosis, medical advice, tests, treatment, consent and medical records.", "诊断、医疗建议、检查、治疗、知情同意与病历。", "Diagnosis, nasihat medis, tes, pengobatan, persetujuan, dan rekam medis.")),
-             (("You", "您", "Anda"), ("Your choice of provider and programme, approval of fees, and accurate information to your doctors.", "选择机构与计划、确认费用，并向医生提供准确信息。", "Memilih penyedia dan program, menyetujui biaya, serta memberi informasi akurat kepada dokter."))]), "tint")
+body += section(art.journey(STEPS))
+body += section(head(("Who does what", "职责分工", "Pembagian peran"), ("A clear boundary", "界限分明", "Batas yang jelas")) + art.hub(), "tint")
 page("how-it-works", "How It Works | I Medical Partners", "The five steps from inquiry to follow-up, and who is responsible for each.", body + cta())
 
 # ---------- Specialties ----------
@@ -217,11 +220,11 @@ body = hero(("Specialty &amp; partner categories", "专科与合作类别", "Kat
             ("A neutral overview. Listing a category does not endorse any provider or suggest that a service is suitable for you.",
              "以下仅为中立概览。列出某一类别，不代表认可任何机构，亦不表示相关服务适合您。",
              "Gambaran netral. Pencantuman kategori bukan dukungan terhadap penyedia mana pun dan bukan berarti layanan tersebut sesuai untuk Anda."))
-body += section(head(("Clinical specialties", "临床专科", "Spesialisasi klinis"), ("Specialist appointments and second opinions", "专科就诊与第二诊疗意见", "Janji spesialis dan pendapat kedua")) + cards(SPECIALTIES, 3))
+body += section(head(("Clinical specialties", "临床专科", "Spesialisasi klinis"), ("Specialist appointments and second opinions", "专科就诊与第二诊疗意见", "Janji spesialis dan pendapat kedua")) + cards(SPECIALTIES, 3, icons=SI))
 body += section(head(("Partner tie-up categories", "合作类别", "Kategori kemitraan"), ("Preventive, biomarker, sleep, recovery and nutrition", "预防、生物标志物、睡眠、恢复与营养", "Preventif, biomarker, tidur, pemulihan, dan nutrisi"),
                      ("Details of the providers available in each category, and any fee arrangement with them, are given to you in writing before you decide.",
                       "各类别可选机构的详情及其与我方的费用安排，会在您决定前书面提供。",
-                      "Rincian penyedia di tiap kategori, beserta pengaturan biaya dengan mereka, diberikan tertulis sebelum Anda memutuskan.")) + cards(PARTNERS, 4), "tint")
+                      "Rincian penyedia di tiap kategori, beserta pengaturan biaya dengan mereka, diberikan tertulis sebelum Anda memutuskan.")) + cards(PARTNERS, 4, icons=PI), "tint")
 page("specialties", "Specialty & Partner Categories | I Medical Partners", "Neutral overview of clinical specialties and preventive health partner categories.", body + cta())
 
 # ---------- About ----------
@@ -230,6 +233,7 @@ def block(anchor, title, paras):
 
 body = hero(("About &amp; governance", "关于与治理", "Tentang &amp; tata kelola"), ("Discretion and plain dealing", "审慎保密，坦诚相待", "Kerahasiaan dan keterbukaan"),
             ("I Medical Partners is a private medical concierge company incorporated in Singapore.", "I Medical Partners 是一家在新加坡注册成立的私人医疗礼宾公司。", "I Medical Partners adalah perusahaan concierge medis pribadi yang berbadan hukum di Singapura."))
+body += section(art.hub(), "tint")
 body += block("role", ("Our role", "我们的角色", "Peran kami"), [
     ("We arrange and administer. We are not a clinic or hospital, and we do not diagnose, prescribe, treat or give medical advice.", "我们负责安排与行政事务。我们并非诊所或医院，不作诊断、开药、治疗，也不提供医疗建议。", "Kami mengatur dan mengurus administrasi. Kami bukan klinik atau rumah sakit, dan tidak mendiagnosis, meresepkan, mengobati, atau memberi nasihat medis."),
     ("We do not provide emergency services. In Singapore, call 995.", "我们不提供急救服务。在新加坡请拨打 995。", "Kami tidak menyediakan layanan darurat. Di Singapura, hubungi 995.")])

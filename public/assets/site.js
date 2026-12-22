@@ -21,3 +21,10 @@ el.closest("label").querySelector(".err").textContent=msg;el.setAttribute("aria-
 if(first){first.focus();return}
 document.getElementById("sent").hidden=false;});
 })();
+(function(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll("svg animateMotion").forEach(function(a){a.remove()});return}
+if(!("IntersectionObserver" in window))return;
+document.documentElement.classList.add("js");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+})();

@@ -48,3 +48,47 @@ footer a{color:#E5D3B0}footer h4{color:#F8F7F2;margin:0 0 10px;font-weight:600}f
 @media(max-width:1180px){.burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:flex-start;padding:20px 24px 28px;border-bottom:1px solid var(--line);max-height:calc(100vh - 80px);overflow:auto}nav.open{display:flex}.langs{border:0;padding:0}}
 @media(max-width:900px){.g3,.g4,.g5{grid-template-columns:1fr 1fr}.split,.fcols{grid-template-columns:1fr;gap:24px}.hero .mark{display:none}}
 @media(max-width:560px){html[data-lang=zh] h1{font-size:30px}.g3,.g4,.g5{grid-template-columns:1fr}section{padding:56px 0}.hero{padding:72px 0}}
+
+/* illustrations */
+.ic{width:44px;height:44px;fill:none;stroke:var(--goldink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:16px;transition:transform .35s}
+.card{transition:transform .35s,box-shadow .35s,opacity .7s}.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(19,48,42,.1)}.card:hover .ic{transform:scale(1.12)}
+.hero.home{padding:80px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+.hero.home .wrap{max-width:none;margin:0;padding:0 24px 0 max(24px,calc((100vw - 1132px)/2))}
+.heroart{width:100%;max-width:520px;fill:none;stroke:#C9A97A;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;justify-self:center;padding:0 12px}
+.heroart .ring{stroke:rgba(178,146,102,.28)}.heroart .spin{stroke-dasharray:2 10;transform-origin:260px 255px;animation:spin 90s linear infinite}
+.heroart .link{stroke:rgba(178,146,102,.35)}.heroart .pulse{stroke:#F1DDB5;stroke-width:3;stroke-dasharray:8 92;animation:run 4s linear infinite}
+.heroart .core,.heroart .node circle{fill:#163A32}.heroart .halo{fill:rgba(178,146,102,.14);stroke:none;transform-origin:260px 255px;animation:breathe 4s ease-in-out infinite}
+.heroart .node{animation:bob 6s ease-in-out infinite}
+.scene{width:100%;max-width:480px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene .blob{fill:rgba(178,146,102,.13);stroke:none}.scene .paper{fill:#fff}.scene .soft{fill:#F0EDE3;stroke:none}.scene .gold,.scene .plane{fill:var(--gold);stroke:none}
+.scene .faint{stroke:#CFC8B6;stroke-width:6}.scene .tick{stroke:var(--goldink);stroke-width:4;stroke-dasharray:100;animation:tick 5s ease infinite backwards}
+.scene .trace{stroke:var(--goldink);stroke-width:3;stroke-dasharray:100;animation:trace 4.5s linear infinite}
+.scene .route{stroke:var(--goldink);stroke-dasharray:3 9;animation:march 1.6s linear infinite}
+.scene .halo{fill:rgba(178,146,102,.25);stroke:none;transform-origin:232px 176px;animation:breathe 3s ease-in-out infinite}
+.scene .blink{animation:blink 2.4s ease-in-out infinite}.float{animation:bob 6s ease-in-out infinite}.float.late{animation-delay:-3s}
+.svc{align-items:center}.svc .pic{text-align:center}.svc.flip .pic{order:-1}
+.journey{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.journey:before,.journey:after{content:"";position:absolute;left:10%;right:10%;top:36px;height:2px;background:var(--line)}
+.journey:after{background:var(--gold);transform-origin:left;transition:transform 2.2s ease .2s}
+.journey li{text-align:center;padding:0 10px;position:relative;z-index:1;transition:opacity .6s,transform .6s;transition-delay:calc(var(--i)*.42s)}
+.journey .dot{width:74px;height:74px;border-radius:50%;background:#fff;border:1.5px solid var(--gold);display:grid;place-items:center;margin:0 auto 16px}.journey .dot .ic{margin:0;width:36px;height:36px}
+.journey p{font-size:14px;color:var(--gr)}.journey h3{font-size:19px}
+.flow{display:grid;grid-template-columns:1fr 130px 1fr 130px 1fr;align-items:center}
+.pnode{background:#fff;border:1px solid var(--line);padding:28px 22px;text-align:center;height:100%}.pnode .ic{margin:0 auto 14px;width:52px;height:52px}.pnode p{font-size:14px;margin:0;color:var(--gr)}
+.pnode.mid{background:var(--g);border-color:var(--g)}.pnode.mid h3{color:#F8F7F2}.pnode.mid p{color:#C9D3CC}.pnode.mid .ic{stroke:#C9A97A}
+.pipe{position:relative;height:90px;text-align:center}.pipe i{position:absolute;left:4px;right:4px;top:36px;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 16px);animation:dash .9s linear infinite}
+.pipe i.back{top:48px;animation-direction:reverse;opacity:.5}.pipe>span{position:absolute;left:0;right:0;top:56px;font-size:11px;line-height:1.35;color:var(--goldink)}
+.js .reveal:not(.in).card,.js .reveal:not(.in):not(.journey):not(.flow){opacity:0;transform:translateY(24px)}
+.reveal{transition:opacity .7s,transform .7s}
+.js .journey:not(.in) li{opacity:0;transform:translateY(18px)}.js .journey:not(.in):after{transform:scaleX(0)}
+.js .flow:not(.in)>*{opacity:0}.flow>*{transition:opacity .7s}.flow>*:nth-child(2){transition-delay:.25s}.flow>*:nth-child(3){transition-delay:.5s}.flow>*:nth-child(4){transition-delay:.75s}.flow>*:nth-child(5){transition-delay:1s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes breathe{50%{transform:scale(1.16)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes blink{50%{opacity:.35}}
+@keyframes tick{0%{stroke-dashoffset:100}18%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes trace{0%{stroke-dashoffset:100}70%,100%{stroke-dashoffset:0}}@keyframes march{to{stroke-dashoffset:-24}}@keyframes dash{to{background-position:16px 0}}
+@media(max-width:900px){.hero.home{grid-template-columns:1fr}.hero.home .wrap{padding:0 24px}.heroart{max-width:420px;margin-top:40px}
+.svc.flip .pic{order:0}.journey{grid-template-columns:1fr;gap:28px}.journey:before,.journey:after{display:none}
+.flow{grid-template-columns:1fr}.pipe{height:84px}.pipe i{left:calc(50% - 7px);right:auto;top:6px;width:2px;height:48px;background:repeating-linear-gradient(180deg,var(--gold) 0 8px,transparent 8px 16px);animation-name:dashv}.pipe i.back{left:calc(50% + 7px);top:6px}.pipe>span{top:60px}}
+@keyframes dashv{to{background-position:0 16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal,.js .reveal li,.js .flow>*{opacity:1!important;transform:none!important}.journey:after{transform:none!important}.scene .plane{display:none}}
+@media(max-width:900px){.flow{display:flex;flex-direction:column;align-items:stretch}.pnode{height:auto}.pipe{height:96px;flex:none}.pipe>span{top:66px}}
